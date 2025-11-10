@@ -1,0 +1,29 @@
+module corbaBanque{
+
+    struct Compte {
+        long code;
+        float solde;
+    };
+
+    typedef sequence<Compte> tabComptes;
+
+    interface BanqueRemote {
+        // Créer un compte avec un paramètre "cpte" de type Compte en entrée
+        void creerCompte(in Compte cpte);
+
+        // Verser : deux paramètres en entrée "mt" de type float et "code" de type long
+        void verser(in float mt, in long code);
+
+        // Retirer : deux paramètres en entrée "mt" de type float et "code" de type long
+        void retirer(in float mt, in long code);
+
+        // Retourne un objet de type Compte sachant son code
+        Compte getCompte(in long code);
+
+        // Retourne un tableau de comptes
+        tabComptes getComptes();
+
+        // Conversion qui retourne un double possédé un paramètre "mt" de type float en entrée
+        double conversion(in float mt);
+    };
+};
